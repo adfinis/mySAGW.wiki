@@ -15,3 +15,23 @@ the correct client username: `service-account-caluma_admin_client`.
 
 ## Add question `notizen-intern` to form `advance-credits-form`
 Copy question from here: https://test.my.sagw.ch/form/builder/advance-credits-form/questions/notizen-intern
+
+## Rename Task and all corresponding WorkItems
+
+In Caluma Django-shell:
+
+```python
+from caluma.caluma_workflow.models import Task
+
+t = Task.objects.get(slug="advance-credits")
+t.name.de = "Vorschusszahlung und Notizen"
+t.name.en = "Advance payment and notes"
+t.name.fr = "Paiement anticipé et remarques"
+t.save()
+
+for wi in t.work_items.all():
+    wi.name.de = "Vorschusszahlung und Notizen"
+    wi.name.en = "Advance payment and notes"
+    wi.name.fr = "Paiement anticipé et remarques"
+    wi.save()
+```
